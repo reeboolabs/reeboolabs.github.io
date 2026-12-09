@@ -355,7 +355,7 @@
     }).observe(stage);
     // the phone shows the app you point at; otherwise the two apps take turns
     const phone = layers.phone;
-    let appIdx = 0, appHold = 0;
+    let appHold = 0;
     const showApp = (name) => { if (phone) phone.dataset.app = name; };
     build.querySelectorAll('[data-app]').forEach((a) => {
       const pick = () => { showApp(a.dataset.app); appHold = performance.now() + 4000; };
@@ -366,7 +366,6 @@
     onTick((now) => {
       if (!on || state !== 'phone' || now < appHold) return;
       if (now > appNext) {
-        if (appNext) { appIdx = 1 - appIdx; showApp(appIdx ? 'nanieh' : 'sarfi'); }
         appNext = now + 3200;
       }
     });
